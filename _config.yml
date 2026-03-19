@@ -1,0 +1,7 @@
+title: Project Axiom
+description: >-
+  A Minecraft client with powerful modules.
+baseurl: ""                  # Set to '/repo-name' if your project site uses a subpath
+url: "https://silversword3214.github.io"                      # e.g., https://username.github.io
+markdown: kramdown
+theme: null                   # we use custom layout

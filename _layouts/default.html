@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body>
+<header>
+    <nav>
+        <div class="nav-container">
+            <a href="{{ '/' | relative_url }}" class="logo">{{ site.title }}</a>
+            <ul>
+                <li><a href="{{ '/' | relative_url }}">Home</a></li>
+                <li><a href="{{ '/downloads' | relative_url }}">Downloads</a></li>
+                <li><a href="{{ '/modules' | relative_url }}">Modules</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+<main>
+    {{ content }}
+</main>
+<footer>
+    <p>&copy; {{ site.time | date: '%Y' }} Project Axiom. All rights reserved.</p>
+</footer>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+    <span class="close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img">
+</div>
+
+<script src="{{ '/assets/js/lightbox.js' | relative_url }}"></script>
+<script>
+    // Yritä ladata video uudelleen, jos se pysähtyy ennenaikaisesti
+    document.querySelectorAll('video').forEach(video => {
+        video.addEventListener('error', function() {
+            console.log('Video failed to load, retrying...');
+            this.load(); // yritä uudelleenlatausta
+        });
+        video.addEventListener('stalled', function() {
+            this.load();
+        });
+        video.addEventListener('waiting', function() {
+            // jos bufferoi liian kauan, yritä ladata uudelleen
+            setTimeout(() => { if (this.readyState < 3) this.load(); }, 3000);
+        });
+    });
+</script>
+</body>
+</html>
